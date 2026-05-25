@@ -3,70 +3,489 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nicolas Leon — Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Lobster+Two:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #ffffff;
+            background-color: #0d0d0d;
+            padding: 20px;
+        }
+
+        a { color: #f5d64e; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        img { display: block; max-width: 100%; }
+
+        /* ── Nav ── */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: rgba(26, 26, 26, 0.92);
+            backdrop-filter: blur(8px);
+            border: 0.5px solid rgba(245, 214, 78, 0.2);
+            border-radius: 50px;
+            top: 10px;
+            z-index: 50;
+            margin: 0 auto 10px;
+            max-width: 500px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+            padding: 10px 0;
+            font-family: 'Lobster Two', cursive;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            font-size: 15px;
+            display: block;
+            padding: 2px 4px;
+            transition: color 0.2s;
+        }
+        nav a:hover { text-decoration: none; color: #000; }
+
+        /* ── Section spacing ── */
+        section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        /* ── Section headings ── */
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 30px;
+            color: #f5d64e;
+            border-bottom: 3px solid #ffffff;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        /* ── Hero ── */
+        #hero {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            line-height: 1.2;
+            margin-bottom: 32px;
+        }
+
+        .hero-text .name {
+            color: #f5d64e;
+        }
+
+        .hero-text em {
+            font-style: italic;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 12px 28px;
+            border: 2px solid #f5d64e;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            color: #f5d64e;
+            transition: background-color 0.25s, color 0.25s;
+        }
+        .boton:hover {
+            background-color: #f5d64e;
+            color: #0d0d0d;
+            text-decoration: none;
+        }
+
+        /* ── About ── */
+        #about {
+            display: flex;
+            flex-direction: column;
+            align-items: center;    
+            gap: 32px;
+            text-align: center;
+        }
+
+        .about-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        @media (min-width: 600px) {
+            .about-inner {
+                flex-direction: row;
+                text-align: left;
+                gap: 40px;
+            }
+        }
+
+        .about-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        /* ── Skills ── */
+        #skills { text-align: center; }
+
+        .skills-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .skills-icons a,
+        .skills-icons span {
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .skills-icons a:hover { transform: translateY(-4px); }
+        .skills-icons img { height: 70px; width: auto; }
+
+        /* ── Projects ── */
+        #projects { text-align: center; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 28px;
+            width: 100%;
+        }
+
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px #f5d64e;
+            border-color: #f5d64e;
+            text-decoration: none;
+        }
+
+        .project-thumb-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: rgb(87, 19, 19);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border-bottom: 1px solid rgba(245,214,78,0.1);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-tag {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f5d64e;
+            display: block;
+            margin-bottom: 6px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .project-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.15rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .project-desc {
+            font-size: 0.875rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .project-footer {
+            padding: 12px 20px;
+            border-top: 1px solid rgba(245,214,78,0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: rgba(245,214,78,0.5);
+            font-family: 'Space Mono', monospace;
+            transition: color 0.2s;
+        }
+
+        .project-card:hover .project-footer {
+            color: #f5d64e;
+        }
+
+        /* ── Contact ── */
+        #contact { text-align: center; }
+
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .contact-icons a { transition: transform 0.2s; }
+        .contact-icons a:hover { transform: translateY(-4px); }
+        .contact-icons img { height: 70px; width: auto; }
+
+        /* ── Footer ── */
+        footer {
+            width: calc(100% + 40px);
+            margin-left: -20px;
+            margin-right: -20px;
+            margin-bottom: -20px;
+            margin-top: 80px;
+            background: #111;
+            border-top: 1px solid rgba(245, 214, 78, 0.15);
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        footer a {
+            font-size: 1.4rem;
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #f5d64e;
+        }
+
+        /* ── Side nav (desktop only) ── */
+        .side-nav {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .side-nav {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                right: 18px;
+                top: 50%;
+                transform: translateY(-50%);
+                gap: 28px;
+                z-index: 100;
+            }
+
+            .side-nav-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                opacity: 0.3;
+                transition: opacity 0.3s;
+                text-decoration: none;
+            }
+
+            .side-nav-item.active,
+            .side-nav-item:hover { opacity: 1; }
+
+            .side-nav-line {
+                width: 2px;
+                height: 30px;
+                background: #f5d64e;
+                transition: height 0.3s;
+            }
+
+            .side-nav-item.active .side-nav-line { height: 50px; }
+
+            .side-nav-number {
+                font-family: 'Space Mono', monospace;
+                font-size: 12px;
+                letter-spacing: 1px;
+                color: #f5d64e;
+            }
+        }
+    </style>
 </head>
 <body>
-    <nav>
-        <ul>
-            <li>
-                <a href="">Home</a>
-            </li>
-            <li>
-                <a href="">Abaut</a>
-            </li>
-            <li>
-                <a href="">Skills</a>
-            </li>
-            <li>
-                <a href=""></a>
-            </li>
-            <li>
-                <a href="">Contact</a>
-            </li>
-        </ul>
-    </nav>
-<section>
-    <p>Hello, My name is <div>Nicolas</div> I am developer</p>
-    <a href="">More about me</a>
-</section>
-<section>
-    <h2>Abaut me</h2>
-    <p>I am a motivated Junior Developer with a solid foundation in HTML5, CSS3,
-         and JavaScript (ES6+). I specialize in building responsive, user-friendly 
-         web interfaces and translating design concepts into functional code. 
-         My focus is on writing clean, maintainable logic and ensuring a seamless 
-         experience across different devices and browsers.
-    </p>
-    <p> I am passionate about continuous learning and staying updated with the 
-        latest industry standards. I thrive in collaborative environments where 
-        I can contribute to meaningful projects, solve complex problems, and 
-        further refine my technical skills within a professional development team.
-    </p>
-</section>
-<section>
-    <h1>    
-        Skills 
-    </h1>
-    <p>Proficient in **HTML, CSS, and JavaScript** for building responsive and 
-       interactive web interfaces. Skilled in **GitHub** for version control and 
-       efficient team collaboration. Focused on writing clean code and delivering 
-       functional, user-centered solutions.
-    </p>   
-    <img src="" alt="">
-    <img src="" alt="">
-    <img src="" alt="">
-    <img src="" alt="">
-    
-</section>
-<section>
-    <h2>Proyects</h2>
-    <h3>San Valentin card</h3>
-    <img src="" alt="">
-</section>
-<section>
 
+<!-- Side nav -->
+<aside class="side-nav" id="sideNav">
+    <a class="side-nav-item active" href="#hero" data-target="hero">
+        <div class="side-nav-line"></div>
+        <span class="side-nav-number">00</span>
+    </a>
+    <a class="side-nav-item" href="#about" data-target="about">
+        <div class="side-nav-line"></div>
+        <span class="side-nav-number">01</span>
+    </a>
+    <a class="side-nav-item" href="#skills" data-target="skills">
+        <div class="side-nav-line"></div>
+        <span class="side-nav-number">02</span>
+    </a>
+    <a class="side-nav-item" href="#projects" data-target="projects">
+        <div class="side-nav-line"></div>
+        <span class="side-nav-number">03</span>
+    </a>
+    <a class="side-nav-item" href="#contact" data-target="contact">
+        <div class="side-nav-line"></div>
+        <span class="side-nav-number">04</span>
+    </a>
+</aside>
+
+<!-- Nav -->
+<nav>
+    <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+    <p class="hero-text">
+        Hello, My name is<br>
+        <span class="name">Nicolas</span><br>
+        <em>I am a developer</em>
+    </p>
+    <div>
+        <a href="#about" class="boton">More about me</a>
+    </div>
 </section>
 
+<!-- About -->
+<section id="about">
+    <h2>About me</h2>
+    <div class="about-inner">
+        <img
+            class="about-img"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIC9LzASG2L2qWXB6-vVFpvbpomrR0rUe-KA&s"
+            alt="Nicolas Leon"
+        >
+        <p>
+            I am a motivated Junior Developer with a solid foundation in HTML5, CSS3,
+            and JavaScript (ES6+). I specialize in building responsive, user-friendly
+            web interfaces and translating design concepts into functional code.
+            My focus is on writing clean, maintainable logic and ensuring a seamless
+            experience across different devices and browsers.
+        </p>
+    </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+    <h2>Skills</h2>
+    <p>
+        Proficient in HTML, CSS, and JavaScript for building responsive and
+        interactive web interfaces. Skilled in GitHub for version control and
+        efficient team collaboration. Focused on writing clean code and delivering
+        functional, user-centered solutions.
+    </p>
+    <div class="skills-icons">
+        <a href="https://github.com/nicolas90-maker" target="_blank" rel="noopener" title="GitHub">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.78I9RsBgWaooaMgzhv0PMAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="GitHub">
+        </a>
+        <span title="CSS">
+            <img src="https://avatars.githubusercontent.com/u/94299680?s=280&v=4" alt="CSS">
+        </span>
+        <span title="Python">
+            <img src="https://jaicompris.com/image/python.png" alt="Python">
+        </span>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+        <a class="project-card" href="https://nicolas90-maker.github.io/cartasanvalentin_nicolas/" target="_blank" rel="noopener">
+            <div class="project-thumb-placeholder">♥</div>
+            <div class="project-info">
+                <span class="project-tag">HTML · CSS · JS</span>
+                <p class="project-name">San Valentín Card</p>
+                <p class="project-desc">Carta interactiva animada con galería de fotos.</p>
+            </div>
+            <div class="project-footer">
+                Ver proyecto →
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Feel free to reach out!</p>
+    <div class="contact-icons">
+        <a href="https://github.com/nicolas90-maker" target="_blank" rel="noopener" title="GitHub">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.78I9RsBgWaooaMgzhv0PMAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="GitHub">
+        </a>
+        <a href="https://www.linkedin.com/in/yo-lo-50909a404/" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+        </a>
+        <a href="mailto:nicolasleonsamper@hotmail.com" title="Email">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <a href="#hero" title="Back to top">↑</a>
+    <p>Nicolas Leon © 2026</p>
+</footer>
+
+<script>
+    const sectionIds = ['hero', 'about', 'skills', 'projects', 'contact'];
+    const navItems   = document.querySelectorAll('.side-nav-item');
+
+    function updateNav() {
+        let current = 'hero';
+        sectionIds.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.5) {
+                current = id;
+            }
+        });
+        navItems.forEach(item => {
+            item.classList.toggle('active', item.dataset.target === current);
+        });
+    }
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+</script>
 
 </body>
 </html>
